@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - UMBB</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Université M'hamed Bougara de Boumerdès</h1>
+        <p>University News and Announcements</p>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/departments">Departments</a>
+            <a href="/news">News</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Latest Announcements</h2>
+
+        {% if announcements %}
+
+            {% for announcement in announcements %}
+                <div class="news-card">
+
+                    <span class="news-category">
+                        {{ announcement[3] or "Announcement" }}
+                    </span>
+
+                    <h3>{{ announcement[1] }}</h3>
+
+                    <p class="news-date">
+                        {{ announcement[4].strftime('%d-%m-%Y') }}
+                    </p>
+
+                    <p>{{ announcement[2] }}</p>
+
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <p>No announcements available at the moment.</p>
+        {% endif %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Université M'hamed Bougara de Boumerdès</p>
+    </footer>
+
+</body>
+</html>
+

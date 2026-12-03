@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Announcement - UMBB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>UMBB Administration</h1>
+    <p>Edit an Announcement</p>
+</header>
+
+<main>
+    <div class="news-card">
+        <h2>Edit Announcement</h2>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Title</label>
+            <input
+                type="text"
+                name="title"
+                value="{{ announcement[1] }}"
+                required
+            >
+
+            <label>Content</label>
+            <textarea name="content" rows="6" required>{{ announcement[2] }}</textarea>
+
+            <label>Category</label>
+            <input
+                type="text"
+                name="category"
+                value="{{ announcement[3] or '' }}"
+            >
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <p>
+            <a href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>

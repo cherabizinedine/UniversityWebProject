@@ -1,0 +1,139 @@
+/* General settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+/* Header */
+header {
+    background-color: #123b63;
+    color: white;
+    padding: 20px 40px;
+}
+
+header h1 {
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #f0c75e;
+}
+
+/* Main content */
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+main h2 {
+    color: #123b63;
+    margin-bottom: 15px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+}
+/* News and announcements */
+
+.news-card {
+    background-color: #f8fafc;
+    border-left: 5px solid #123b63;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+.news-card h3 {
+    color: #123b63;
+    margin-bottom: 10px;
+}
+
+.news-category {
+    color: #64748b;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+.news-date {
+    margin-top: 15px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.news-card {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #123b63;
+    padding: 25px;
+    margin-top: 25px;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+/* Admin Forms */
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 10px;
+}
+
+button {
+    background-color: #0056b3;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background-color: #003f82;
+}
+
+.news-card a {
+    color: #0056b3;
+    text-decoration: none;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.news-card a:hover {
+    text-decoration: underline;
+}
