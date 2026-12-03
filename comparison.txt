@@ -1,0 +1,41 @@
+# Part F — Comparison Between IaaS (Virtual Machine) and PaaS (Render)
+
+## 1. Infrastructure
+
+For the IaaS approach, we deployed the university website on an Ubuntu virtual machine using VirtualBox. The virtual machine was configured with 2 vCPUs, approximately 2.6 GiB of RAM, and 25 GB of disk space.
+
+For the PaaS approach, we deployed the same Flask application on Render using a free web service and a managed PostgreSQL database.
+
+## 2. Deployment and Configuration
+
+The VM approach required manual configuration of Ubuntu, Docker, Docker Compose, networking, and PostgreSQL.
+
+The PaaS approach was simpler. We connected Render to our GitHub repository, configured environment variables, and deployed the application using the Dockerfile.
+
+## 3. Database Management
+
+In the VM environment, PostgreSQL ran in a separate Docker container and used a persistent Docker volume. We verified that announcements remained available after restarting the containers.
+
+In the PaaS environment, we used Render PostgreSQL. We created the announcements table, migrated five announcements, and successfully tested Create, Read, Update, and Delete operations.
+
+## 4. Resource Management
+
+The VM provided 2 vCPUs, approximately 2.6 GiB of RAM, and 25 GB of disk space. Docker containers used approximately 4.2 MiB of RAM for the web application and 8.3 MiB for PostgreSQL while idle.
+
+The Render free web service provided 0.1 CPU and 512 MB RAM, while the free PostgreSQL database provided 0.1 CPU, 256 MB RAM, and 1 GB storage.
+
+## 5. Accessibility and Maintenance
+
+The VM application was accessed locally through the virtual machine's network. It required manual system administration and resource monitoring.
+
+The Render application was accessible through a public URL. Render simplified deployment and infrastructure management, although the free database has a limited lifetime and resource capacity.
+
+## 6. Conclusion
+
+Both approaches successfully hosted the university website.
+
+The VM approach provided greater control over the operating system, Docker environment, and infrastructure.
+
+The PaaS approach provided easier deployment and public accessibility with less infrastructure administration.
+
+For this project, PaaS was more convenient for publishing and demonstrating the website, while the VM approach was useful for learning virtualization, networking, Docker, and server administration.
